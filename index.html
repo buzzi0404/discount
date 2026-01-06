@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Ваша скидка</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 40px;
+}
+.discount {
+    font-size: 48px;
+    color: green;
+    margin: 20px 0;
+}
+.timer {
+    font-size: 22px;
+    color: #444;
+}
+.note {
+    margin-top: 30px;
+    color: #777;
+}
+</style>
+</head>
+<body>
+
+<h1>?? Ваша персональная скидка</h1>
+<div class="discount" id="discount"></div>
+<div class="timer" id="timer"></div>
+<div class="note">Покажите эту страницу водителю</div>
+
+<script>
+let discount = localStorage.getItem("discount");
+let expires = localStorage.getItem("expires");
+
+if (!discount || !expires || Date.now() > expires) {
+    discount = Math.floor(Math.random() * 11) + 5; // 5–15%
+    expires = Date.now() + 60 * 60 * 1000; // 1 час
+
+    localStorage.setItem("discount", discount);
+    localStorage.setItem("expires", expires);
+}
+
+document.getElementById("discount").innerText = discount + "%";
+
+function updateTimer() {
+    let remaining = expires - Date.now();
+    if (remaining <= 0) {
+        document.getElementById("timer").innerText = "? Скидка истекла";
+        return;
+    }
+    let minutes = Math.floor(remaining / 60000);
+    let seconds = Math.floor((remaining % 60000) / 1000);
+    document.getElementById("timer").innerText =
+        `? Осталось: ${minutes} мин ${seconds} сек`;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+</script>
+
+</body>
+</html>
